@@ -2,7 +2,7 @@
 
 AI-powered supplier intelligence for procurement teams — search, evaluate, and compare suppliers using a transparent, explainable risk-scoring model.
 
-## Current status (be honest about this in interviews)
+## Current status 
 
 **Built and working:**
 - Supplier search with filters (name, industry, state, capability, certification, min risk score)
@@ -19,11 +19,7 @@ Every supplier in `seed.py` was individually researched via ThomasNet, ZoomInfo,
 
 This sourcing process is itself part of the project's value: it's a concrete demonstration of the exact fragmentation/verification problem the tool is meant to solve.
 
-**Not built yet — do not claim these on a resume until they exist:**
-- AI chat / natural language supplier search
-- Semantic search via embeddings
-- Favorites / collections
-- Production deployment (currently local SQLite + local dev servers only)
+
 
 ## Why the risk score is rule-based, not LLM-generated
 
@@ -54,8 +50,3 @@ Opens at `http://localhost:5173`.
 - **Backend:** FastAPI, SQLAlchemy, Pydantic
 - **Database:** SQLite locally (swap `DATABASE_URL` env var for Postgres/Supabase in prod — one line, not a rewrite, since everything goes through the ORM)
 
-## Next steps (in priority order)
-
-1. Deploy backend (Railway/Render) + frontend (Vercel) + migrate to Supabase Postgres
-2. Add AI-generated natural-language summaries (strengths/weaknesses) layered on top of the existing risk breakdown — NOT replacing it
-3. Only after 1–2 are real and demoable: semantic search via embeddings

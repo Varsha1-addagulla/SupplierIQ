@@ -3,6 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 import { getSupplier } from "../lib/api";
 import RiskBadge from "../components/RiskBadge";
 
+const API_BASE = import.meta.env.VITE_API_URL || "";
+
 const BREAKDOWN_MAX: Record<string, number> = {
   certifications: 35, reviews: 30, stability: 15, capabilities: 20,
 };
@@ -27,8 +29,8 @@ export default function SupplierDetailPage() {
           <p className="text-slate-500 text-sm">{s.industry} • {s.city}, {s.state}</p>
         </div>
         <div className="flex items-center gap-3">
-          <a
-            href={`/api/suppliers/${s.supplier_id}/report`}
+          
+            href={`${API_BASE}/api/suppliers/${s.supplier_id}/report`}
             download
             className="text-xs font-semibold border border-slate-300 rounded-md px-3 py-1.5 text-slate-600 hover:bg-slate-50"
           >

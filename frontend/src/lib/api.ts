@@ -1,3 +1,5 @@
+const API_BASE = import.meta.env.VITE_API_URL || "";
+
 export interface SupplierSummary {
   supplier_id: number;
   company_name: string;
@@ -46,19 +48,19 @@ export async function searchSuppliers(filters: SearchFilters): Promise<SupplierS
   Object.entries(filters).forEach(([k, v]) => {
     if (v !== undefined && v !== "") params.set(k, String(v));
   });
-  const res = await fetch(`/api/suppliers/?${params.toString()}`);
+  const res = await fetch(`${API_BASE}/api/suppliers/?${params.toString()}`);
   if (!res.ok) throw new Error("Failed to search suppliers");
   return res.json();
 }
 
 export async function getSupplier(id: number): Promise<SupplierDetail> {
-  const res = await fetch(`/api/suppliers/${id}`);
+  const res = await fetch(`${API_BASE}/api/suppliers/${id}`);
   if (!res.ok) throw new Error("Supplier not found");
   return res.json();
 }
 
 export async function compareSuppliers(ids: number[]): Promise<SupplierDetail[]> {
-  const res = await fetch(`/api/suppliers/compare`, {
+  const res = await fetch(`${API_BASE}/api/suppliers/compare`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ supplier_ids: ids }),
